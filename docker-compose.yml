@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fisa
+    ports:
+      - "3307:3306"
+    # DB Healthy 설정: mysql이 접속을 받을 준비가 되었는지 핑을 때려봄
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  app:
+    build:
+      context: . # 현재 폴더의 app.jar 사용
+      dockerfile: Dockerfile
+    container_name: spring-app
+    ports:
+      - "8080:8082"
+    environment:
+      # DB 컨테이너 이름(db)으로 접속 URL을 덮어씌움 (application.properties보다 우선순위가 높음)
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/fisa?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    depends_on:
+      db:
+        condition: service_healthy # DB가 healthy 상태가 될 때까지 실행 대기
