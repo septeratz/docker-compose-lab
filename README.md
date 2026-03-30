@@ -19,7 +19,7 @@
 └── app.jar              # 빌드된 Spring Boot 애플리케이션 (실행 파일)
 ```
 
-## 🛠️ 실행 방법 (How to Run)
+## 🛠️ 실행 방법
 
 1. 빌드된 Spring Boot의 `.jar` 파일을 `app.jar`로 이름을 변경하여 프로젝트 루트 경로에 위치시킨다.\
 해당 jar 파일의 이름이 변경된 경우 docker-compose.yml에서 파일명을 변경하여야 한다.
